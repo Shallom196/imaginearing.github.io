@@ -10,12 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
+      /* Default colors: black and white */
+      --paper: #ffffff;
+      --ink: #0a0a0a;
+      --muted: #5c5c5c;
+      --line: rgba(0, 0, 0, 0.16);
+      /* Brand color: cyanotype blue, used lower on the page */
       --blue: #123a6b;
-      --blue-deep: #0b2547;
-      --paper: #f4f1ea;
-      --ink: #1b1f27;
-      --muted: #5b6474;
-      --line: rgba(18, 58, 107, 0.18);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -30,7 +31,7 @@
 
     header.top {
       position: absolute; top: 0; left: 0; right: 0;
-      color: var(--paper);
+      color: var(--ink);
       z-index: 2;
     }
     header.top .wrap {
@@ -44,14 +45,15 @@
     .hero {
       position: relative;
       min-height: 88vh;
-      background: radial-gradient(ellipse at 70% 30%, #1d5294 0%, var(--blue) 45%, var(--blue-deep) 100%);
-      color: var(--paper);
+      background: var(--paper);
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
       display: flex; align-items: flex-end;
       overflow: hidden;
     }
     .hero::before {
       content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle, rgba(244,241,234,0.45) 1.2px, transparent 1.6px) 0 0 / 120px 120px;
+      background: radial-gradient(circle, rgba(0,0,0,0.5) 1.2px, transparent 1.6px) 0 0 / 120px 120px;
       -webkit-mask-image: linear-gradient(#000 50%, transparent 72%);
       mask-image: linear-gradient(#000 50%, transparent 72%); /* no dots behind the text */
       pointer-events: none;
@@ -64,15 +66,15 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
       font-size: calc(var(--atom-size) / 60);
       line-height: 1.2; letter-spacing: 0; white-space: pre;
-      color: rgba(244,241,234,0.6);
+      color: #767676;
       cursor: grab; touch-action: pan-y;
       user-select: none; -webkit-user-select: none;
     }
-    .atom .l { color: rgba(244,241,234,0.85); }
-    .atom .o { color: rgba(159,187,224,0.6); }
-    .atom .r { color: rgba(159,187,224,0.7); }
-    .atom .e, .atom .a { color: #ffd166; font-weight: 700; }
-    .atom .t { color: rgba(255,209,102,0.6); }
+    .atom .l { color: #3a3a3a; }
+    .atom .o { color: #a6a6a6; }
+    .atom .r { color: #949494; }
+    .atom .e, .atom .a { color: #000; font-weight: 700; }
+    .atom .t { color: #3a3a3a; }
     .hero .wrap { position: relative; padding-bottom: 72px; width: 100%; pointer-events: none; }
     .hero h1 {
       font-family: "Fraunces", serif;
@@ -87,18 +89,18 @@
     section { padding: 96px 0; border-bottom: 1px solid var(--line); }
     .label {
       font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--blue); font-weight: 500; margin-bottom: 16px;
+      color: var(--muted); font-weight: 500; margin-bottom: 16px;
     }
     h2 {
       font-family: "Fraunces", serif; font-weight: 300;
       font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1;
-      color: var(--blue-deep); margin-bottom: 24px;
+      color: var(--ink); margin-bottom: 24px;
     }
 
     .name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
     .equation {
       font-family: "Fraunces", serif; font-size: clamp(1.4rem, 3vw, 2rem);
-      color: var(--blue-deep); line-height: 1.5;
+      color: var(--ink); line-height: 1.5;
     }
     .equation span { color: var(--muted); font-size: 0.8em; }
     .name-grid p { color: var(--muted); margin-bottom: 16px; max-width: 32rem; }
@@ -106,19 +108,19 @@
     .practice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 40px; }
     .practice article { background: var(--paper); padding: 32px 28px 36px; }
     .practice .swatch { width: 44px; height: 44px; margin-bottom: 20px; }
-    .practice h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.3rem; color: var(--blue-deep); margin-bottom: 8px; }
+    .practice h3 { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.3rem; color: var(--ink); margin-bottom: 8px; }
     .practice p { color: var(--muted); font-size: 0.95rem; }
 
-    .contact { background: var(--blue-deep); color: var(--paper); border-bottom: none; }
+    .contact { background: var(--blue); color: var(--paper); border-bottom: none; }
     .contact .label { color: #9fbbe0; }
     .contact h2 { color: var(--paper); }
     .contact p { max-width: 34rem; opacity: 0.85; }
     .contact .email { margin-top: 28px; font-family: "Fraunces", serif; font-size: clamp(1.2rem, 3vw, 1.6rem); opacity: 1; overflow-wrap: anywhere; }
-    .contact .email a { text-decoration: none; border-bottom: 1px solid rgba(244,241,234,0.4); padding-bottom: 2px; }
+    .contact .email a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; }
     .contact .email a:hover { border-bottom-color: var(--paper); }
 
-    footer { background: var(--blue-deep); color: var(--paper); opacity: 0.9; }
-    footer .wrap { padding-top: 24px; padding-bottom: 32px; font-size: 0.85rem; border-top: 1px solid rgba(244,241,234,0.15); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer { background: var(--blue); color: var(--paper); }
+    footer .wrap { padding-top: 24px; padding-bottom: 32px; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.15); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
     @media (max-width: 760px) {
       nav { display: none; }
