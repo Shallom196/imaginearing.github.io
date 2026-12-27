@@ -151,6 +151,138 @@
     </div>
   </div>
 
+  <!-- Imagineering spinning ASCII atom: paste this whole block where you want it -->
+<div id="imag-atom">
+<style>
+#imag-atom{--ia-bg:#07090d;--ia-fg:#c9d1d9;--ia-muted:#7d8590;--ia-land:#7ee787;--ia-sea:#3b82c4;--ia-orbit:#79c0ff;--ia-el:#ffb454;--ia-af:#ffd166;background:var(--ia-bg);color:var(--ia-fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;padding:24px 16px;box-sizing:border-box;overflow:hidden;text-align:center}
+#imag-atom h1{color:var(--ia-fg);font-family:inherit;line-height:1.2}#imag-atom p{font-family:inherit}#imag-atom pre{display:inline-block;text-align:left;font-family:inherit;background:none;border:0;padding:0}
+#imag-atom .l{color:var(--ia-land)}#imag-atom .o{color:var(--ia-sea)}#imag-atom .r{color:var(--ia-orbit)}#imag-atom .e{color:var(--ia-el);font-weight:700}
+#imag-atom .a{color:var(--ia-af);font-weight:700;text-shadow:0 0 8px currentColor,0 0 2px currentColor}#imag-atom .t{color:var(--ia-el);opacity:.55}#imag-atom .l,#imag-atom .r,#imag-atom .e{text-shadow:0 0 6px currentColor}
+</style>
+<pre id="imag-atom-art" aria-label="ASCII art of a spinning atom with the Earth at its centre" style="margin:0 auto;font-size:clamp(4px,calc((100vw - 32px) / 61),12px);line-height:1.2;letter-spacing:0;white-space:pre;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--ia-orbit)">
+                                                     ::::::++++
+                                                  ::::        +++
+                                               :::               ++
+                                             ..:                  ++
+                                            ..                     ++
+                                          ...                       +*
+                                         ..                          **
+              ++++++++++****            ..                            *
+             ::            *****       ..                             **
+            ::                  ****  ..                               *
+            ::                     *****                               *
+             :                      .. ****             ...............**......
+             ::                    ..     ****...........               *     .......:
+              :.                  ..   ....``****%%%%###o               *             :::::
+               ..                ......:::&&&&&&***&&%%%###o*           *                 :::
+                ..           .....  &:::$$$$$$$$$&&***&%%%###o**        *                   :::
+                 ..     .....   ..&:::$:$$$$$$::$$$&&***%%%###oo*+      *                     ::
+                  .. ....      .`:::::$$$$:$::$::$$&&&:`***``''o*..=    *                      :+
+                  ....         :::::::$:::::::$&&&:&&&&&%%***'''''...   *                       +
+               ...   ..       `::::::$@@@@@@@@@$$$&&&:&&%```***'''.... **                       +
+            ...       ...    `:::::::$$@@@@@@@@@@$$$&&&%%%```'***'.....*                        +
+          ...           ..   `::::::&&&$$$$@@@@@@@@$$$&&&%``''''***....*                       ++
+        ...              ...``::::::&&&&&&$$$$$@@@@@$$$$&&``'''''.***..*                      ++
+      :::                  .```:::::&&&&&&&&&&&$$$$$$$$$$$`'''''....****                     ++
+     ::                     ````::::::&&&%%%::&&&&&&$$$$$$&''&'.......***                  *++
+    ::                      '``````::::::::`````%%%%&&&&&&&'&&........*.***              ***
+   ::                       .'```````````````````%%%%%%%%%%''........**   **           .**
+   :                        .o'```````````````````########'..........*.    ***       ***
+   :                       .. oo##`````````````'''''###**...........**       **   **-
+   :                       .   *ooo'''''''''''''''''''#.............*         ****
+   ++                      .    +***''''''''''''''.................**      **** **
+    ++                     .      ++..............................**   *****     **
+     +++                   .        =........................===  *@***           **
+       +++                 .           ..................===*******                **
+         +++++             .               .........==*******   **                  **
+              ********     .               ***********....     **                    ++
+                     ***********************             .... **                      +
+                            .                               ..*..                     ++
+                            .                               **  ....                  ++
+                            ..                             **       .....            ++
+                             O                            **            ...:::::::::::
+                             ..                          **
+                              ::                       ***
+                               ::                     **
+                                ::                  ***
+                                 ::               +++
+                                   :::        ++++
+                                     :::+++++++
+
+</pre>
+<h1 style="margin:1.2em 0 0;text-align:center;font-weight:400;font-size:clamp(18px,4vw,34px);letter-spacing:.55em;padding-left:.55em">IMAGINEERING</h1>
+<p style="margin:.6em 0 0;text-align:center;color:var(--ia-muted);font-size:12px">drag the atom to spin it, tap to pause</p>
+<script>
+(function(){
+const W=100,H=50,ASP=0.5,R=0.44,RO=0.96,D=Math.PI/180;
+let DRAG=0,VEL=0,PITCH=0;
+const LAND=[
+[[-168,66],[-162,70],[-140,70],[-120,72],[-95,72],[-80,68],[-62,60],[-55,52],[-66,45],[-75,38],[-81,31],[-80,25],[-84,30],[-90,29],[-97,26],[-97,20],[-90,16],[-83,10],[-78,8],[-80,7],[-86,12],[-92,14],[-105,20],[-112,29],[-117,33],[-124,40],[-124,48],[-135,58],[-150,60],[-165,60]],
+[[-55,60],[-45,60],[-20,70],[-18,80],[-35,83],[-60,82],[-70,77],[-55,70]],
+[[-80,8],[-72,12],[-60,10],[-50,0],[-35,-5],[-38,-15],[-48,-25],[-58,-35],[-65,-42],[-68,-55],[-74,-50],[-73,-38],[-71,-20],[-81,-5]],
+[[-10,36],[-9,43],[-2,44],[-5,48],[5,52],[8,57],[5,62],[15,69],[30,71],[60,70],[80,73],[110,77],[140,72],[180,68],[180,62],[160,60],[142,55],[135,43],[127,38],[122,30],[120,22],[108,20],[105,10],[100,13],[98,8],[92,22],[80,15],[77,8],[72,20],[66,25],[57,25],[50,30],[48,28],[56,18],[44,12],[35,28],[32,31],[35,36],[27,37],[24,40],[20,40],[12,44],[16,38],[10,44],[3,43],[0,38],[-6,36]],
+[[-17,15],[-17,21],[-10,30],[-6,36],[10,37],[20,32],[32,31],[35,28],[43,12],[51,12],[42,-2],[40,-15],[35,-25],[20,-35],[17,-29],[12,-17],[13,-6],[9,4],[-8,4]],
+[[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-19],[153,-28],[150,-37],[140,-38],[132,-32],[115,-34]],
+[[-6,50],[2,51],[0,58],[-5,58]],
+[[130,31],[141,36],[142,45],[139,40]],
+[[95,5],[105,-6],[120,-9],[140,-8],[130,0],[118,5]],
+[[44,-25],[50,-15],[49,-12],[43,-17]],
+[[-24,64],[-14,64],[-14,66],[-22,66.5]],
+[[166,-46],[174,-41],[178,-38],[173,-35],[172,-41],[167,-46]],
+[[80,6],[82,7],[81,10],[79.7,9]],
+[[117,7],[119,5],[118,1],[116,-4],[110,-3],[109,2],[114,4]],
+[[131,-1],[141,-3],[150,-10],[143,-9],[138,-8],[132,-4]],
+[[120,18],[122,18.5],[126,7],[125,6],[122,12]],
+[[-85,22],[-78,22.5],[-74,20],[-78,19.8],[-84,21.5]],
+[[-80,63],[-65,62],[-62,67],[-72,72],[-80,70]],
+[[-6,54],[-6,55],[-10,55],[-10,52]]
+];
+const WATER=[
+[[-95,58],[-87,56],[-80,52],[-77,58],[-78,62],[-86,64],[-94,61]],
+[[28,41],[33,41],[41,41],[39,44],[34,45],[29,45]],
+[[47,37],[52,37],[54,40],[51,45],[47,46],[49,42]],
+[[33,30],[35,28],[43,13],[39,15],[34,25]],
+[[48,30],[51,26],[56,24],[56,27],[50,30]]
+];
+function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+const GW=360,GH=180,grid=new Uint8Array(GW*GH);
+for(let gy=0;gy<GH;gy++)for(let gx=0;gx<GW;gx++){const lon=-179.5+gx,lat=89.5-gy;let l=lat<-66?1:0;for(let k=0;!l&&k<LAND.length;k++)if(inPoly(lon,lat,LAND[k]))l=(k===4||k===9)?2:1;for(let k=0;l&&k<WATER.length;k++)if(inPoly(lon,lat,WATER[k]))l=0;grid[gy*GW+gx]=l}
+function land(lon,lat){lon=((lon+180)%360+360)%360;const gx=Math.min(GW-1,Math.floor(lon)),gy=Math.min(GH-1,Math.max(0,Math.floor(90-lat)));return grid[gy*GW+gx]}
+const Lr=Math.hypot(-0.45,0.5,0.74),LX=-0.45/Lr,LY=0.5/Lr,LZ=0.74/Lr;
+const AR="+*#%&$@",LR="-=+*o#%&$",OR=" .'`:",RR=".:+*",TL=Math.sin(23.4*D),TC=Math.cos(23.4*D);
+const OA=20*D,SA=Math.sin(OA),CA=Math.cos(OA),B=0.12,SB=Math.sin(B),CB=Math.cos(B);
+function pt(th,k,A,P){const SB=Math.sin(P),CB=Math.cos(P);const x0=RO*Math.cos(th),z0=RO*Math.sin(th);const y1=-z0*SA,z1=z0*CA;const rz=k*Math.PI/3+A,c=Math.cos(rz),s=Math.sin(rz);const x2=x0*c-y1*s,y2=x0*s+y1*c;const w=0.35*Math.sin(A*0.7),cw=Math.cos(w),sw=Math.sin(w);const x3=x2*cw+z1*sw,z3=-x2*sw+z1*cw;return[x3,y2*CB-z3*SB,y2*SB+z3*CB]}
+function frame(t){
+const ch=new Array(W*H).fill(" "),cl=new Uint8Array(W*H),zb=new Float32Array(W*H).fill(-9);
+const spin=20*D+(t-0.9)*0.35+DRAG,A=t*0.3+DRAG*0.85,P=0.12,G=PITCH,CP=Math.cos(PITCH),SP=Math.sin(PITCH),CG=Math.cos(G),SG=Math.sin(G);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const sx=(x+0.5-W/2)*ASP/(H/2),sy=-(y+0.5-H/2)/(H/2),d=sx*sx+sy*sy;if(d>=R*R)continue;const zz=Math.sqrt(R*R-d),nx=sx/R,ny=sy/R,nz=zz/R;const wy=ny*CG+nz*SG,wz=-ny*SG+nz*CG;const tx=nx*TC+wy*TL,ty=-nx*TL+wy*TC;const lat=Math.asin(Math.max(-1,Math.min(1,ty)))/D,lon=Math.atan2(tx,wz)/D+spin/D;const b=Math.max(0,nx*LX+ny*LY+nz*LZ)*0.85+0.15,i=y*W+x;const g=land(lon,lat);if(g===2){const sh=0.5+0.5*Math.sin(lon*D*7+lat*D*5-t*2.4);ch[i]=AR[Math.min(AR.length-1,Math.floor((b*0.65+sh*0.35)*AR.length))];cl[i]=6}else if(g){ch[i]=LR[Math.min(LR.length-1,Math.floor(b*LR.length))];cl[i]=1}else{ch[i]=OR[Math.min(OR.length-1,Math.floor(b*OR.length))];if(ch[i]===" ")ch[i]=".";cl[i]=2}zb[i]=zz}
+function plot(p,c,k){const py=p[1]*CP-p[2]*SP,pz=p[1]*SP+p[2]*CP;p=[p[0],py,pz];const ix=Math.floor(p[0]/ASP*(H/2)+W/2),iy=Math.floor(-p[1]*(H/2)+H/2);if(ix<0||iy<0||ix>=W||iy>=H)return;const i=iy*W+ix;if(p[2]>=zb[i]){zb[i]=p[2];ch[i]=c;cl[i]=k}}
+for(let k=0;k<3;k++){const N=900;for(let s=0;s<N;s++){const p=pt(s/N*2*Math.PI,k,A,P);plot(p,RR[Math.min(3,Math.floor((p[2]+RO)/(2*RO)*4))],3)}
+const ph=t*(1.5+0.35*k)+k*2.1;const TR="Oo*+=~:-..,,";for(let j=TR.length;j>=1;j--)plot(pt(ph-j*0.055,k,A,P),TR[j-1],j<=4?4:5);const e=pt(ph,k,A,P);e[2]+=0.01;plot(e,"@",4)}
+const cn=["","l","o","r","e","t","a"];let out="";
+for(let y=0;y<H;y++){let run="",cur=-1;for(let x=0;x<W;x++){const i=y*W+x,k=ch[i]===" "?0:cl[i];if(k!==cur){if(run)out+=cur>0?'<span class="'+cn[cur]+'">'+run+"</span>":run;run="";cur=k}run+=ch[i]}if(run)out+=cur>0?'<span class="'+cn[cur]+'">'+run+"</span>":run;out+="\n"}
+return out}
+if(typeof window==="undefined"){module.exports=frame;return}
+const el=document.getElementById("imag-atom-art");
+const still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let paused=still,t=0.9,last=0;
+el.innerHTML=frame(t);
+let down=false,moved=false,px=0,py=0,lt=0;
+el.addEventListener("pointerdown",e=>{down=true;moved=false;px=e.clientX;py=e.clientY;lt=performance.now();VEL=0;el.style.cursor="grabbing";try{el.setPointerCapture(e.pointerId)}catch(_){}});
+el.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)>2||Math.abs(dy)>2)moved=true;px=e.clientX;py=e.clientY;PITCH=Math.max(-1.3,Math.min(1.3,PITCH+dy*0.012));const now=performance.now();const d=dx*0.012;DRAG+=d;VEL=d/Math.max(8,now-lt)*1000;lt=now;el.innerHTML=frame(t)});
+function release(tap){if(!down)return;down=false;el.style.cursor="grab";if(performance.now()-lt>120)VEL=0;if(tap&&!moved){paused=!paused;VEL=0}}
+el.addEventListener("pointerup",()=>release(true));
+el.addEventListener("pointercancel",()=>release(false));
+function restart(){t=0.9;DRAG=0;VEL=0;PITCH=0;last=0;el.innerHTML=frame(t)}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")restart()});
+window.addEventListener("pageshow",e=>{if(e.persisted)restart()});
+function loop(now){if(!last)last=now;const dt=Math.min(0.1,(now-last)/1000);if(dt>=1/30){last=now;let draw=false;if(!paused){t+=dt;draw=true}if(!down&&Math.abs(VEL)>0.01){DRAG+=VEL*dt;VEL*=Math.pow(0.05,dt);draw=true}if(draw)el.innerHTML=frame(t)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script>
+</div>
+<!-- end Imagineering atom -->
+
   <section id="name">
     <div class="wrap name-grid">
       <div>
