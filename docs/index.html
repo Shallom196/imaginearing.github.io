@@ -49,12 +49,31 @@
       display: flex; align-items: flex-end;
       overflow: hidden;
     }
-    .hero svg.plants {
-      position: absolute; right: -40px; top: 40px;
-      width: min(620px, 80vw); height: auto;
-      opacity: 0.9;
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle, rgba(244,241,234,0.45) 1.2px, transparent 1.6px) 0 0 / 120px 120px;
+      -webkit-mask-image: linear-gradient(#000 50%, transparent 72%);
+      mask-image: linear-gradient(#000 50%, transparent 72%); /* no dots behind the text */
+      pointer-events: none;
     }
-    .hero .wrap { position: relative; padding-bottom: 72px; width: 100%; }
+    /* The atom is 100 characters by 50 lines, so it is about 60em square. */
+    .hero .atom {
+      --atom-size: min(92vh, 78vw);
+      position: absolute; top: 53%; right: -2vw;
+      transform: translateY(-50%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: calc(var(--atom-size) / 60);
+      line-height: 1.2; letter-spacing: 0; white-space: pre;
+      color: rgba(244,241,234,0.6);
+      cursor: grab; touch-action: pan-y;
+      user-select: none; -webkit-user-select: none;
+    }
+    .atom .l { color: rgba(244,241,234,0.85); }
+    .atom .o { color: rgba(159,187,224,0.6); }
+    .atom .r { color: rgba(159,187,224,0.7); }
+    .atom .e, .atom .a { color: #ffd166; font-weight: 700; }
+    .atom .t { color: rgba(255,209,102,0.6); }
+    .hero .wrap { position: relative; padding-bottom: 72px; width: 100%; pointer-events: none; }
     .hero h1 {
       font-family: "Fraunces", serif;
       font-weight: 300;
@@ -107,6 +126,7 @@
       .practice { grid-template-columns: 1fr; }
       section { padding: 64px 0; }
       .hero .wrap { padding-bottom: 48px; }
+      .hero .atom { --atom-size: 118vw; top: 64px; right: -30vw; transform: none; }
     }
   </style>
 </head>
@@ -124,42 +144,8 @@
   </header>
 
   <div class="hero">
-    <!-- Botanical shapes, drawn like a cyanotype photogram -->
-    <svg class="plants" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#f4f1ea" stroke-linecap="round">
-      <g opacity="0.55" stroke-width="2">
-        <path d="M300 590 C 300 450, 320 330, 380 200 C 420 120, 470 70, 520 40"/>
-        <path d="M330 420 C 270 400, 230 360, 210 300"/>
-        <path d="M350 330 C 420 320, 470 290, 500 240"/>
-        <path d="M365 260 C 320 230, 300 190, 300 140"/>
-      </g>
-      <g fill="#f4f1ea" stroke="none" opacity="0.35">
-        <ellipse cx="205" cy="290" rx="34" ry="14" transform="rotate(-55 205 290)"/>
-        <ellipse cx="505" cy="232" rx="34" ry="14" transform="rotate(-40 505 232)"/>
-        <ellipse cx="300" cy="130" rx="30" ry="12" transform="rotate(-85 300 130)"/>
-        <ellipse cx="525" cy="36" rx="26" ry="10" transform="rotate(-30 525 36)"/>
-        <ellipse cx="250" cy="370" rx="26" ry="10" transform="rotate(-25 250 370)"/>
-        <ellipse cx="440" cy="310" rx="26" ry="10" transform="rotate(-15 440 310)"/>
-      </g>
-      <g opacity="0.25" stroke-width="1.2">
-        <circle cx="140" cy="140" r="60"/>
-        <circle cx="140" cy="140" r="4" fill="#f4f1ea"/>
-      </g>
-    </svg>
-    <div class="wrap">
-      <h1>Imagin<span class="ea">ea</span>ring</h1>
-      <p class="lede">A studio for slow images, clay and words. Each piece is a step closer to something first imagined.</p>
-    </div>
-  </div>
-
-  <!-- Imagineering spinning ASCII atom: paste this whole block where you want it -->
-<div id="imag-atom">
-<style>
-#imag-atom{--ia-bg:#07090d;--ia-fg:#c9d1d9;--ia-muted:#7d8590;--ia-land:#7ee787;--ia-sea:#3b82c4;--ia-orbit:#79c0ff;--ia-el:#ffb454;--ia-af:#ffd166;background:var(--ia-bg);color:var(--ia-fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;padding:24px 16px;box-sizing:border-box;overflow:hidden;text-align:center}
-#imag-atom h1{color:var(--ia-fg);font-family:inherit;line-height:1.2}#imag-atom p{font-family:inherit}#imag-atom pre{display:inline-block;text-align:left;font-family:inherit;background:none;border:0;padding:0}
-#imag-atom .l{color:var(--ia-land)}#imag-atom .o{color:var(--ia-sea)}#imag-atom .r{color:var(--ia-orbit)}#imag-atom .e{color:var(--ia-el);font-weight:700}
-#imag-atom .a{color:var(--ia-af);font-weight:700;text-shadow:0 0 8px currentColor,0 0 2px currentColor}#imag-atom .t{color:var(--ia-el);opacity:.55}#imag-atom .l,#imag-atom .r,#imag-atom .e{text-shadow:0 0 6px currentColor}
-</style>
-<pre id="imag-atom-art" aria-label="ASCII art of a spinning atom with the Earth at its centre" style="margin:0 auto;font-size:clamp(4px,calc((100vw - 32px) / 61),12px);line-height:1.2;letter-spacing:0;white-space:pre;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:var(--ia-orbit)">
+    <!-- Imagineering spinning ASCII atom, the hero background. The script at the end of the hero draws it. -->
+    <pre class="atom" id="imag-atom-art" role="img" aria-label="ASCII art of a spinning atom with the Earth at its centre">
                                                      ::::::++++
                                                   ::::        +++
                                                :::               ++
@@ -210,9 +196,12 @@
                                      :::+++++++
 
 </pre>
-<h1 style="margin:1.2em 0 0;text-align:center;font-weight:400;font-size:clamp(18px,4vw,34px);letter-spacing:.55em;padding-left:.55em">IMAGINEERING</h1>
-<p style="margin:.6em 0 0;text-align:center;color:var(--ia-muted);font-size:12px">drag the atom to spin it, tap to pause</p>
-<script>
+    <div class="wrap">
+      <h1>Imagin<span class="ea">ea</span>ring</h1>
+      <p class="lede">A studio for slow images, clay and words. Each piece is a step closer to something first imagined.</p>
+    </div>
+  </div>
+  <script>
 (function(){
 const W=100,H=50,ASP=0.5,R=0.44,RO=0.96,D=Math.PI/180;
 let DRAG=0,VEL=0,PITCH=0;
@@ -265,7 +254,7 @@ return out}
 if(typeof window==="undefined"){module.exports=frame;return}
 const el=document.getElementById("imag-atom-art");
 const still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let paused=still,t=0.9,last=0;
+let paused=still,seen=true,t=0.9,last=0;
 el.innerHTML=frame(t);
 let down=false,moved=false,px=0,py=0,lt=0;
 el.addEventListener("pointerdown",e=>{down=true;moved=false;px=e.clientX;py=e.clientY;lt=performance.now();VEL=0;el.style.cursor="grabbing";try{el.setPointerCapture(e.pointerId)}catch(_){}});
@@ -276,12 +265,11 @@ el.addEventListener("pointercancel",()=>release(false));
 function restart(){t=0.9;DRAG=0;VEL=0;PITCH=0;last=0;el.innerHTML=frame(t)}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")restart()});
 window.addEventListener("pageshow",e=>{if(e.persisted)restart()});
-function loop(now){if(!last)last=now;const dt=Math.min(0.1,(now-last)/1000);if(dt>=1/30){last=now;let draw=false;if(!paused){t+=dt;draw=true}if(!down&&Math.abs(VEL)>0.01){DRAG+=VEL*dt;VEL*=Math.pow(0.05,dt);draw=true}if(draw)el.innerHTML=frame(t)}requestAnimationFrame(loop)}
+function loop(now){if(!last)last=now;const dt=Math.min(0.1,(now-last)/1000);if(dt>=1/30){last=now;let draw=false;if(!seen){requestAnimationFrame(loop);return}if(!paused){t+=dt;draw=true}if(!down&&Math.abs(VEL)>0.01){DRAG+=VEL*dt;VEL*=Math.pow(0.05,dt);draw=true}if(draw)el.innerHTML=frame(t)}requestAnimationFrame(loop)}
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting}).observe(el);
 requestAnimationFrame(loop);
 })();
 </script>
-</div>
-<!-- end Imagineering atom -->
 
   <section id="name">
     <div class="wrap name-grid">
